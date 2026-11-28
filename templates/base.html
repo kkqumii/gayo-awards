@@ -41,7 +41,7 @@
             letter-spacing: 2px;
         }
 
-        /* СТИЛИ ДЛЯ БУРГЕР-МЕНЮ */
+        /* БУРГЕР-МЕНЮ */
         .menu-toggle {
             display: none;
             flex-direction: column;
@@ -59,18 +59,19 @@
             transition: 0.3s;
         }
 
-        /* СТИЛИ ДЛЯ ВЫПАДАЮЩЕГО МЕНЮ (ДЕСКТОП) */
         .nav-links {
             display: flex;
             align-items: center;
         }
 
+        /* ДЕСКТОПНЫЕ ССЫЛКИ */
         .nav-links a {
             color: #a0a0a0;
             text-decoration: none;
-            margin-left: 15px;
-            font-size: 0.75rem;
-            text-transform: uppercase;
+            margin-left: 25px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            text-transform: none;
             letter-spacing: 1px;
             transition: color 0.3s;
         }
@@ -79,57 +80,7 @@
             color: #e5c07b;
         }
 
-        .dropdown {
-            position: relative;
-            display: inline-block;
-        }
-
-        .dropdown .dropbtn {
-            color: #a0a0a0;
-            text-decoration: none;
-            margin-left: 15px;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: color 0.3s;
-            cursor: pointer;
-        }
-
-        .dropdown:hover .dropbtn {
-            color: #e5c07b;
-        }
-
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            background-color: #1a1c23;
-            min-width: 160px;
-            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
-            z-index: 1;
-            border: 1px solid rgba(229, 192, 123, 0.2);
-            border-radius: 4px;
-            margin-top: 10px;
-        }
-
-        .dropdown-content a {
-            color: #a0a0a0;
-            padding: 12px 16px;
-            text-decoration: none;
-            display: block;
-            margin-left: 0;
-            font-size: 0.75rem;
-        }
-
-        .dropdown-content a:hover {
-            background-color: rgba(229, 192, 123, 0.1);
-            color: #e5c07b;
-        }
-
-        .dropdown:hover .dropdown-content {
-            display: block;
-        }
-
-        /* СТИЛИ ДЛЯ ТАЙМЕРА */
+        /* ТАЙМЕР */
         .timer-wrapper {
             padding: 20px 20px 0 20px;
             display: flex;
@@ -224,7 +175,7 @@
         }
         .btn:hover { background: #e5c07b; color: #08080a; }
 
-        /* КАРТОЧКИ КОМАНДЫ И ЦЕННОСТЕЙ */
+        /* КАРТОЧКИ И РЕГЛАМЕНТ */
         .card {
             background: rgba(255, 255, 255, 0.02);
             border: 1px solid rgba(229, 192, 123, 0.15);
@@ -233,7 +184,6 @@
             border-radius: 4px;
         }
 
-        /* СТИЛИ ДЛЯ РЕГЛАМЕНТА */
         .regulations-box {
             background: rgba(255, 255, 255, 0.02);
             border: 1px solid rgba(229, 192, 123, 0.2);
@@ -272,12 +222,10 @@
             box-shadow: 0 0 8px rgba(229, 192, 123, 0.6);
         }
 
-        /* ДЕСКТОПНАЯ ВЕРСИЯ */
+        /* ДЕСКТОП */
         @media (min-width: 768px) {
             nav { padding: 20px 40px; }
             .logo { font-size: 1.5rem; }
-            .nav-links a { font-size: 0.85rem; margin-left: 30px; }
-            .dropdown .dropbtn { font-size: 0.85rem; margin-left: 30px; }
             .content { padding: 60px 20px; }
             h1 { font-size: 4rem; }
             .grid-team { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -299,7 +247,7 @@
                 position: fixed;
                 top: 0;
                 right: -100%;
-                width: 250px;
+                width: 280px; /* Чуть шире, чтобы текст влезал */
                 height: 100vh;
                 background: rgba(8, 8, 10, 0.98);
                 backdrop-filter: blur(10px);
@@ -318,42 +266,22 @@
 
             .nav-links a {
                 margin: 0;
-                font-size: 1.1rem;
+                font-family: 'Cormorant Garamond', serif;
+                font-size: 1.4rem;
+                text-transform: none;
+                letter-spacing: 1px;
                 display: block;
                 width: 100%;
                 text-align: center;
                 padding: 10px 0;
-            }
-            
-            .dropdown {
-                width: 100%;
-                text-align: center;
-            }
-            .dropdown .dropbtn {
-                margin-left: 0;
-                font-size: 1.1rem;
-                display: block;
-                padding: 10px 0;
-            }
-            .dropdown-content {
-                position: static;
-                display: block;
-                box-shadow: none;
-                border: none;
-                background: transparent;
-                margin-top: 0;
-            }
-            .dropdown-content a {
-                padding: 10px 0;
-                color: #888;
-                font-size: 0.9rem;
+                color: #e5c07b;
             }
         }
     </style>
 </head>
 <body>
 
-        <nav>
+    <nav>
         <a href="/" class="logo">GAYO AWARDS</a>
         
         <div class="menu-toggle" onclick="toggleMenu()">
@@ -365,7 +293,7 @@
         <div class="nav-links" id="mobile-menu">
             <a href="/">О премии</a>
             <a href="/academy">Об Академии</a>
-            <a href="/academy-criteria">Критерии оценки</a>
+            <a href="/academy-criteria">Критерии оценивания</a>
             <a href="/nominations">Номинации</a>
         </div>
     </nav>
