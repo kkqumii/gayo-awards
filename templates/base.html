@@ -252,12 +252,13 @@
                 background: rgba(8, 8, 10, 0.98);
                 backdrop-filter: blur(10px);
                 flex-direction: column;
-                align-items: center;
+                align-items: flex-start; /* Прижимаем элементы к левому краю */
                 justify-content: center;
-                gap: 30px;
+                gap: 20px; /* Чуть уменьшил расстояние между ссылками */
                 border-left: 1px solid rgba(229, 192, 123, 0.2);
                 transition: right 0.3s ease-in-out;
                 z-index: 998;
+                padding-left: 30px; /* Отступ от левого края шторки */
             }
 
             .nav-links.active {
@@ -266,13 +267,13 @@
 
             .nav-links a {
                 margin: 0;
-                font-family: 'Montserrat', sans-serif;
-                font-size: 1.1rem;
-                text-transform: none; /* Оставляем без капса */
+                font-family: 'Montserrat', sans-serif; 
+                font-size: 1.1rem; 
+                text-transform: none; 
                 letter-spacing: 1px;
                 display: block;
                 width: 100%;
-                text-align: center;
+                text-align: left; /* Текст внутри ссылки выровнен по левому краю */
                 padding: 10px 0;
                 color: #e5c07b;
             }
