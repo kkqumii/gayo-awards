@@ -236,7 +236,6 @@
             .timer-clock { gap: 10px; }
         }
 
-        /* МОБИЛЬНАЯ ВЕРСИЯ (БУРГЕР СПРАВА) */
                 /* МОБИЛЬНАЯ ВЕРСИЯ (БУРГЕР СПРАВА СВЕРХУ) */
         @media (max-width: 767px) {
             .menu-toggle {
@@ -246,16 +245,16 @@
             .nav-links {
                 display: flex;
                 position: fixed;
-                top: 70px;
-                right: -100%;
-                width: 250px;
-                height: auto;
+                top: 70px; /* Выпадает из-под шапки */
+                right: -100%; /* Изначально спрятано за правым краем */
+                width: 250px; /* Ширина окошка */
+                height: auto; /* Высота по контенту */
                 background: rgba(8, 8, 10, 0.98);
                 backdrop-filter: blur(10px);
                 flex-direction: column;
-                align-items: flex-start;
-                padding: 20px 0 20px 30px;
-                gap: 15px; /* Расстояние между ссылками */
+                align-items: flex-end; /* Прижимаем контент к правому краю */
+                padding: 20px 30px 20px 0; /* Отступ справа 30px, чтобы текст не прилипал к краю экрана */
+                gap: 15px;
                 border: 1px solid rgba(229, 192, 123, 0.2);
                 border-top-left-radius: 8px;
                 border-bottom-left-radius: 8px;
@@ -264,7 +263,7 @@
             }
 
             .nav-links.active {
-                right: 0;
+                right: 0; /* Выезжает на экран */
             }
 
             .nav-links a {
@@ -275,7 +274,7 @@
                 letter-spacing: 1px;
                 display: block;
                 width: 100%;
-                text-align: left;
+                text-align: right; /* Текст внутри ссылки выровнен по правому краю */
                 color: #e5c07b;
             }
         }
