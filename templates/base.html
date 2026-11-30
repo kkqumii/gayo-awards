@@ -236,7 +236,7 @@
             .timer-clock { gap: 10px; }
         }
 
-                        /* МОБИЛЬНАЯ ВЕРСИЯ (БУРГЕР СПРАВА НА ВСЮ ВЫСОТУ) */
+        /* МОБИЛЬНАЯ ВЕРСИЯ (ПОЛЕ НА ПОЛ ЭКРАНА, ТЕКСТ СПРАВА СВЕРХУ) */
         @media (max-width: 767px) {
             .menu-toggle {
                 display: flex;
@@ -245,20 +245,20 @@
             .nav-links {
                 display: flex;
                 position: fixed;
-                top: 0; /* Начинается от самого верха */
-                right: -100%; /* Изначально спрятано за правым краем */
-                width: 70%; /* Ширина шторки (70% экрана, чтобы было видно, что это меню) */
-                max-width: 300px; /* Но не шире 300 пикселей */
+                top: 0; /* Шторка начинается от самого верха */
+                right: -100%; /* Изначально спрятана за правым краем */
+                width: 70%; /* Ширина шторки (пол экрана) */
+                max-width: 300px;
                 height: 100vh; /* На всю высоту экрана */
                 background: rgba(8, 8, 10, 0.98);
                 backdrop-filter: blur(10px);
                 flex-direction: column;
-                align-items: flex-start; /* Текст прижат влево */
-                justify-content: center; /* Текст по центру по вертикали */
-                padding-left: 30px; /* Отступ слева */
-                gap: 25px; /* Расстояние между ссылками */
-                border-left: 1px solid rgba(229, 192, 123, 0.2); /* Тонкая золотая линия слева */
-                transition: right 0.3s ease-in-out; /* Плавное выезжание */
+                align-items: flex-end; /* Прижимаем контент к ПРАВОМУ краю */
+                justify-content: flex-start; /* Прижимаем контент к ВЕРХНЕМУ краю */
+                padding: 80px 30px 20px 0; /* Отступ сверху (80px, чтобы не наезжать на крестик) и справа (30px) */
+                gap: 20px; /* Расстояние между ссылками */
+                border-left: 1px solid rgba(229, 192, 123, 0.2);
+                transition: right 0.3s ease-in-out;
                 z-index: 998;
             }
 
@@ -274,7 +274,7 @@
                 letter-spacing: 1px;
                 display: block;
                 width: 100%;
-                text-align: left; /* Текст внутри ссылки слева */
+                text-align: right; /* Текст внутри ссылки выровнен по ПРАВОМУ краю */
                 color: #e5c07b;
             }
         }
