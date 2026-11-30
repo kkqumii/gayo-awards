@@ -236,7 +236,7 @@
             .timer-clock { gap: 10px; }
         }
 
-                /* МОБИЛЬНАЯ ВЕРСИЯ (БУРГЕР СПРАВА СВЕРХУ) */
+                        /* МОБИЛЬНАЯ ВЕРСИЯ (БУРГЕР СПРАВА НА ВСЮ ВЫСОТУ) */
         @media (max-width: 767px) {
             .menu-toggle {
                 display: flex;
@@ -245,20 +245,20 @@
             .nav-links {
                 display: flex;
                 position: fixed;
-                top: 70px; /* Выпадает из-под шапки */
+                top: 0; /* Начинается от самого верха */
                 right: -100%; /* Изначально спрятано за правым краем */
-                width: 250px; /* Ширина окошка */
-                height: auto; /* Высота по контенту */
+                width: 70%; /* Ширина шторки (70% экрана, чтобы было видно, что это меню) */
+                max-width: 300px; /* Но не шире 300 пикселей */
+                height: 100vh; /* На всю высоту экрана */
                 background: rgba(8, 8, 10, 0.98);
                 backdrop-filter: blur(10px);
                 flex-direction: column;
-                align-items: flex-end; /* Прижимаем контент к правому краю */
-                padding: 20px 30px 20px 0; /* Отступ справа 30px, чтобы текст не прилипал к краю экрана */
-                gap: 15px;
-                border: 1px solid rgba(229, 192, 123, 0.2);
-                border-top-left-radius: 8px;
-                border-bottom-left-radius: 8px;
-                transition: right 0.3s ease-in-out;
+                align-items: flex-start; /* Текст прижат влево */
+                justify-content: center; /* Текст по центру по вертикали */
+                padding-left: 30px; /* Отступ слева */
+                gap: 25px; /* Расстояние между ссылками */
+                border-left: 1px solid rgba(229, 192, 123, 0.2); /* Тонкая золотая линия слева */
+                transition: right 0.3s ease-in-out; /* Плавное выезжание */
                 z-index: 998;
             }
 
@@ -274,7 +274,7 @@
                 letter-spacing: 1px;
                 display: block;
                 width: 100%;
-                text-align: right; /* Текст внутри ссылки выровнен по правому краю */
+                text-align: left; /* Текст внутри ссылки слева */
                 color: #e5c07b;
             }
         }
