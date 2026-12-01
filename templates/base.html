@@ -16,6 +16,7 @@
             display: flex;
             flex-direction: column;
             -webkit-font-smoothing: antialiased;
+	    overflow-x: hidden;
         }
 
         /* НАВИГАЦИЯ (ШАПКА) */
@@ -41,7 +42,7 @@
             letter-spacing: 2px;
         }
 
-        /* БУРГЕР-МЕНЮ */
+        /* КНОПКА БУРГЕР */
         .menu-toggle {
             display: none;
             flex-direction: column;
@@ -236,7 +237,7 @@
             .timer-clock { gap: 10px; }
         }
 
-        /* МОБИЛЬНАЯ ВЕРСИЯ (ПОЛЕ НА ПОЛ ЭКРАНА, ТЕКСТ СПРАВА СВЕРХУ) */
+        /* МОБИЛЬНАЯ ВЕРСИЯ */
         @media (max-width: 767px) {
             .menu-toggle {
                 display: flex;
@@ -245,25 +246,25 @@
             .nav-links {
                 display: flex;
                 position: fixed;
-                top: 0; /* Шторка начинается от самого верха */
-                right: -100%; /* Изначально спрятана за правым краем */
-                width: 70%; /* Ширина шторки (пол экрана) */
+                top: 0;
+                right: -100%;
+                width: 70%;
                 max-width: 300px;
-                height: 100vh; /* На всю высоту экрана */
+                height: 100vh;
                 background: rgba(8, 8, 10, 0.98);
                 backdrop-filter: blur(10px);
                 flex-direction: column;
-                align-items: flex-end; /* Прижимаем контент к ПРАВОМУ краю */
-                justify-content: flex-start; /* Прижимаем контент к ВЕРХНЕМУ краю */
-                padding: 80px 30px 20px 0; /* Отступ сверху (80px, чтобы не наезжать на крестик) и справа (30px) */
-                gap: 20px; /* Расстояние между ссылками */
+                align-items: flex-end;
+                justify-content: flex-start;
+                padding: 80px 30px 20px 0;
+                gap: 20px;
                 border-left: 1px solid rgba(229, 192, 123, 0.2);
                 transition: right 0.3s ease-in-out;
                 z-index: 998;
             }
 
             .nav-links.active {
-                right: 0; /* Выезжает на экран */
+                right: 0;
             }
 
             .nav-links a {
@@ -274,7 +275,7 @@
                 letter-spacing: 1px;
                 display: block;
                 width: 100%;
-                text-align: right; /* Текст внутри ссылки выровнен по ПРАВОМУ краю */
+                text-align: right;
                 color: #e5c07b;
             }
         }
@@ -293,9 +294,9 @@
 
         <div class="nav-links" id="mobile-menu">
             <a href="/">О премии</a>
+	    <a href="/nominations">Номинации</a>
             <a href="/academy">Об Академии</a>
             <a href="/criteria">Критерии оценивания</a>
-            <a href="/nominations">Номинации</a>
         </div>
     </nav>
 

@@ -14,20 +14,17 @@ db = SQLAlchemy(app)
 CURRENT_VOTING_ROUND = "round_1"
 
 
-# Модель (таблица) для хранения голосов
 class Vote(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     nomination = db.Column(db.String(100), nullable=False)
     artist = db.Column(db.String(100), nullable=False)
 
 
-# КЛАСС ДЛЯ ХРАНЕНИЯ НАСТРОЕК (включая раунд)
 class Setting(db.Model):
     key = db.Column(db.String(50), primary_key=True)
     value = db.Column(db.String(100), nullable=False)
 
 
-# Список номинаций и артистов (как и раньше)
 nominations_data = {
     "Best Artist": {
         "desc": "Главный артист года по совокупности достижений",
@@ -106,7 +103,6 @@ nominations_data = {
     }
 }
 
-# Создаем таблицу в базе данных при первом запуске
 with app.app_context():
     db.create_all()
 
@@ -128,7 +124,6 @@ def vote(nomination):
 
     artists_list = nominations_data[nomination]["artists"]
 
-    # 1. Получаем текущий раунд из базы
     round_setting = Setting.query.get('current_round')
     if not round_setting:
         round_setting = Setting(key='current_round', value='round_1')
@@ -136,26 +131,22 @@ def vote(nomination):
         db.session.commit()
     current_round = round_setting.value
 
-    # 2. Проверяем время (старт и конец)
     now = datetime.now(timezone.utc)
     is_closed = now > DEADLINE
     is_not_started = now < START_TIME
 
-    # Если голосование еще не началось — показываем заглушку и выходим из функции
     if is_not_started:
         return render_template('vote.html',
                                nomination=nomination,
                                is_not_started=True,
                                nominations_data=nominations_data)
 
-    # 3. Обработка голосования
     if request.method == 'POST':
         if is_closed:
             return redirect(url_for('vote', nomination=nomination, error="Голосование уже завершено!"))
 
         artist = request.form.get('artist')
 
-        # Очистка старых голосов, если админ менял раунд
         if session.get('session_round') != current_round:
             session['voted'] = []
             session['session_round'] = current_round
@@ -176,7 +167,6 @@ def vote(nomination):
         else:
             return redirect(url_for('vote', nomination=nomination, error="Вы уже проголосовали!"))
 
-    # 4. Считаем голоса и ПРОЦЕНТЫ для полосок
     votes = {}
     total_votes = 0
     for artist in artists_list:
@@ -191,11 +181,9 @@ def vote(nomination):
         else:
             percentages[artist] = 0
 
-    # 5. Проверяем статус
     vote_marker = f"{current_round}_{nomination}"
     has_voted = 'voted' in session and vote_marker in session['voted']
 
-    # 6. Передаем ВСЁ в шаблон
     return render_template('vote.html',
                            nomination=nomination,
                            artists=artists_list,
@@ -213,12 +201,9 @@ def academy():
 def criteria():
     return render_template('criteria.html')
 
-# Список админов: логин - пароль
 ADMINS = {
-    "Dora": "doradura123",
-    "Reo": "aaaagayoblin123",
-    "Jenna": "reopidoras123",
-    "Arisu": "ahhhh123"
+    "Dora": "dora_gayo2026",
+    "Reo": "reo_gayo2026"
 }
 
 
@@ -230,10 +215,9 @@ def admin_login():
         username = request.form.get('username')
         password = request.form.get('password')
 
-        # Проверяем, есть ли такой юзер и совпадает ли пароль
         if username in ADMINS and ADMINS[username] == password:
             session['is_admin'] = True
-            session['admin_name'] = username  # Запоминаем, кто вошел!
+            session['admin_name'] = username
             return redirect(url_for('admin_panel'))
         else:
             error = 'Неверный логин или пароль'
@@ -249,7 +233,6 @@ def admin_panel():
     stats = {}
     for nom, data in nominations_data.items():
         stats[nom] = {}
-        # Берем список артистов из ключа "artists"
         for artist in data["artists"]:
             count = Vote.query.filter_by(nomination=nom, artist=artist).count()
             stats[nom][artist] = count
@@ -257,14 +240,12 @@ def admin_panel():
     return render_template('admin_panel.html', stats=stats)
 
 
-# --- МАРШРУТЫ ДЛЯ УДАЛЕНИЯ ГОЛОСОВ ---
 
 @app.route('/admin/reset/artist/<nomination>/<artist>', methods=['POST'])
 def reset_artist(nomination, artist):
     if not session.get('is_admin'): return abort(403)
     Vote.query.filter_by(nomination=nomination, artist=artist).delete()
 
-    # Меняем раунд в базе
     round_setting = Setting.query.get('current_round')
     round_setting.value = f"round_{os.urandom(4).hex()}"
 
@@ -277,7 +258,6 @@ def reset_nomination(nomination):
     if not session.get('is_admin'): return abort(403)
     Vote.query.filter_by(nomination=nomination).delete()
 
-    # Меняем раунд в базе
     round_setting = Setting.query.get('current_round')
     round_setting.value = f"round_{os.urandom(4).hex()}"
 
@@ -290,14 +270,9 @@ def reset_all():
     if not session.get('is_admin'): return abort(403)
     Vote.query.delete()
 
-    # Меняем раунд в базе
     round_setting = Setting.query.get('current_round')
     round_setting.value = f"round_{os.urandom(4).hex()}"
 
-    db.session.commit()
-    return redirect(url_for('admin_panel'))
-    # Удаляем вообще ВСЕ голоса из базы (сброс премии)
-    Vote.query.delete()
     db.session.commit()
     return redirect(url_for('admin_panel'))
 
